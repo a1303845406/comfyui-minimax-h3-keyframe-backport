@@ -8,6 +8,11 @@ requires-python = ">=3.10"
 dependencies = []
 keywords = ["comfyui", "minimax-h3", "keyframe", "custom-node"]
 
+[project.urls]
+Homepage = "https://github.com/a1303845406/comfyui-minimax-h3-keyframe-backport"
+Issues = "https://github.com/a1303845406/comfyui-minimax-h3-keyframe-backport/issues"
+Repository = "https://github.com/a1303845406/comfyui-minimax-h3-keyframe-backport.git"
+
 [tool.comfy]
 PublisherId = "local"
 DisplayName = "MiniMax H3 Keyframe Backport"
