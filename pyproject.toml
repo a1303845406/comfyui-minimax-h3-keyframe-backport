@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-minimax-h3-keyframe-backport"
+version = "0.1.0"
+description = "Arbitrary still-image MiniMax H3 keyframes for ComfyUI 0.33.1"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["comfyui", "minimax-h3", "keyframe", "custom-node"]
+
+[tool.comfy]
+PublisherId = "local"
+DisplayName = "MiniMax H3 Keyframe Backport"
+Icon = ""

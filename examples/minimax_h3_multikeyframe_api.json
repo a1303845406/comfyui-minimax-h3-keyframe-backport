@@ -1,0 +1,392 @@
+{
+  "92": {
+    "inputs": {
+      "filename_prefix": "video/MiniMax_H3_Keyframes",
+      "format": "mp4",
+      "codec": "auto",
+      "video": [
+        "204",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "保存严格10秒视频"
+    }
+  },
+  "114": {
+    "inputs": {
+      "image": "front.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "正脸关键帧"
+    }
+  },
+  "121": {
+    "inputs": {
+      "image": "subject_left.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "人物自身左侧脸"
+    }
+  },
+  "122": {
+    "inputs": {
+      "image": "subject_right.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "人物自身右侧脸"
+    }
+  },
+  "115": {
+    "inputs": {
+      "aspect_ratio": "9:16 (Portrait Widescreen)",
+      "megapixels": 0.4,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "分辨率选择器"
+    }
+  },
+  "105:11": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载视频VAE"
+    }
+  },
+  "105:24": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载音频VAE"
+    }
+  },
+  "105:23": {
+    "inputs": {
+      "samples": [
+        "105:14",
+        0
+      ],
+      "vae": [
+        "105:24",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "VAE解码音频"
+    }
+  },
+  "105:10": {
+    "inputs": {
+      "samples": [
+        "105:14",
+        0
+      ],
+      "vae": [
+        "105:11",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码视频"
+    }
+  },
+  "105:17": {
+    "inputs": {
+      "sampler_name": "res_multistep"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "K采样器选择"
+    }
+  },
+  "105:9": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 20,
+      "denoise": 1,
+      "model": [
+        "105:6",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "基本调度器"
+    }
+  },
+  "105:14": {
+    "inputs": {
+      "noise": [
+        "105:15",
+        0
+      ],
+      "guider": [
+        "105:16",
+        0
+      ],
+      "sampler": [
+        "105:17",
+        0
+      ],
+      "sigmas": [
+        "105:9",
+        0
+      ],
+      "latent_image": [
+        "105:104",
+        1
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "自定义采样器（高级）"
+    }
+  },
+  "105:16": {
+    "inputs": {
+      "model": [
+        "105:6",
+        0
+      ],
+      "conditioning": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "基本引导器"
+    }
+  },
+  "105:6": {
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "加载UNet"
+    }
+  },
+  "105:13": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP"
+    }
+  },
+  "105:15": {
+    "inputs": {
+      "noise_seed": 812235631183982
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "随机噪波"
+    }
+  },
+  "105:91": {
+    "inputs": {
+      "fps": 24,
+      "bit_depth": 8,
+      "images": [
+        "105:10",
+        0
+      ],
+      "audio": [
+        "105:23",
+        0
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "创建243帧视频"
+    }
+  },
+  "204": {
+    "inputs": {
+      "video": [
+        "105:91",
+        0
+      ],
+      "start_time": 0,
+      "duration": 10,
+      "strict_duration": false
+    },
+    "class_type": "Video Slice",
+    "_meta": {
+      "title": "裁剪为严格10秒"
+    }
+  },
+  "105:104": {
+    "inputs": {
+      "prompt": "输入首帧和各时间点引导帧是对应时刻的静态视觉真值。始终保持同一位女性的头部比例、五官结构、发型、皮肤纹理、衣着、恢复室环境，以及参考图中已经可见的术后痕迹位置和程度连续一致。生成一段10秒、竖屏9:16、真实手机实拍风格视频。第一人称近距离手持手机拍摄，轻微传感器噪点、克制的真实手抖、呼吸感晃动和少量运动模糊。人物保持坐姿，头颈肩基本不动，表情中性，嘴唇闭合，视线稳定，不说话；镜头是唯一主要运动主体。0到3秒保持正脸近景；3到5秒镜头缓慢移动到人物自身左侧；5到7秒连续绕回正面；7到9秒继续移动到人物自身右侧；9到10秒从右侧轻微向正面方向返回并自然停住。全程一个连续长镜头，避免切镜、瞬移、人物主动转头、变脸、左右镜像、术后痕迹漂移、背景扭曲、字幕和水印。只有安静恢复室环境声，没有对白。",
+      "width": [
+        "115",
+        0
+      ],
+      "height": [
+        "115",
+        1
+      ],
+      "length": [
+        "105:107",
+        1
+      ],
+      "clip": [
+        "105:13",
+        0
+      ],
+      "vae": [
+        "105:11",
+        0
+      ],
+      "first_frame": [
+        "114",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Image to Video"
+    }
+  },
+  "200": {
+    "inputs": {
+      "positive": [
+        "105:104",
+        0
+      ],
+      "latent": [
+        "105:104",
+        1
+      ],
+      "vae": [
+        "105:11",
+        0
+      ],
+      "image": [
+        "114",
+        0
+      ],
+      "frame_idx": 72
+    },
+    "class_type": "MiniMaxH3AddImageGuideBackport",
+    "_meta": {
+      "title": "3秒保持正脸"
+    }
+  },
+  "201": {
+    "inputs": {
+      "positive": [
+        "200",
+        0
+      ],
+      "latent": [
+        "105:104",
+        1
+      ],
+      "vae": [
+        "105:11",
+        0
+      ],
+      "image": [
+        "121",
+        0
+      ],
+      "frame_idx": 120
+    },
+    "class_type": "MiniMaxH3AddImageGuideBackport",
+    "_meta": {
+      "title": "5秒人物自身左侧脸"
+    }
+  },
+  "202": {
+    "inputs": {
+      "positive": [
+        "201",
+        0
+      ],
+      "latent": [
+        "105:104",
+        1
+      ],
+      "vae": [
+        "105:11",
+        0
+      ],
+      "image": [
+        "114",
+        0
+      ],
+      "frame_idx": 168
+    },
+    "class_type": "MiniMaxH3AddImageGuideBackport",
+    "_meta": {
+      "title": "7秒返回正脸"
+    }
+  },
+  "203": {
+    "inputs": {
+      "positive": [
+        "202",
+        0
+      ],
+      "latent": [
+        "105:104",
+        1
+      ],
+      "vae": [
+        "105:11",
+        0
+      ],
+      "image": [
+        "122",
+        0
+      ],
+      "frame_idx": 216
+    },
+    "class_type": "MiniMaxH3AddImageGuideBackport",
+    "_meta": {
+      "title": "9秒人物自身右侧脸"
+    }
+  },
+  "105:107": {
+    "inputs": {
+      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+      "values.a": [
+        "105:111",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "H3帧数换算"
+    }
+  },
+  "105:111": {
+    "inputs": {
+      "value": 10
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "时长（秒）"
+    }
+  }
+}
+
