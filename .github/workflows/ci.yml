@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: 安装 ComfyUI 宿主提供的测试依赖
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
       - name: 运行单元测试
         run: python -m unittest discover -s tests -v
       - name: 检查发布包结构
